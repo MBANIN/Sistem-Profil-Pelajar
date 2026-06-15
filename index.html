@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Profil Pelajar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #a1a1a1, #424242);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #4f46e5;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #4338ca;
+      }
+
+      .output {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 12px;
+        background: #f5f5f5;
+      }
+
+      .output h2 {
+        margin-bottom: 15px;
+        color: #222;
+      }
+
+      .output p {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Sistem Profil Pelajar</h1>
+
+        <div class="form-group">
+          <label>Nama Pelajar</label>
+          <input type="text" id="nama" placeholder="Masukkan nama pelajar" />
+        </div>
+
+        <div class="form-group">
+          <label>Program</label>
+          <select id="program">
+            <option value="">-- Pilih Program --</option>
+            <option value="Multimedia">Multimedia</option>
+            <option value="Rangkaian">Rangkaian</option>
+            <option value="CADD">CADD</option>
+            <option value="Perisian">Perisian</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>E-mel</label>
+          <input type="email" id="email" placeholder="Masukkan e-mel" />
+        </div>
+
+        <button id="paparBtn">Papar Maklumat</button>
+
+        <div id="output" class="output">
+          <h2>Maklumat Pelajar</h2>
+
+          <p id="paparNama">Nama:</p>
+
+          <p id="paparProgram">Program:</p>
+
+          <p id="paparEmail">E-mel:</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("paparBtn")
+        .addEventListener("click", function () {
+          const nama = document.getElementById("nama").value;
+
+          const program = document.getElementById("program").value;
+
+          const email = document.getElementById("email").value;
+
+          document.getElementById("paparNama").textContent = "Nama: " + nama;
+
+          document.getElementById("paparProgram").textContent =
+            "Program: " + program;
+
+          document.getElementById("paparEmail").textContent = "E-mel: " + email;
+        });
+    </script>
+  </body>
+</html>
